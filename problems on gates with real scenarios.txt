@@ -1,0 +1,173 @@
+1. put s between two H gates. what probabilities do you except?
+        
+        OPENQASM 3.0;
+        include "stdgates.inc";
+	qubit[1] q;
+	bit[1] c;
+	h q[0];
+	t q[0];
+	h q[0];
+	c=measure q;
+
+2. put T between two H gates. why probability are not 50/50?
+
+        OPENQASM 3.0;
+        include "stdgates.inc";
+        qubit[1] q;
+        bit[1] c;
+        h q[0];
+        t q[0];
+        h q[0];
+        c=measure q;
+
+3. make a qubit that gives 0 with 75% and 1 with 25%?
+
+        OPENQASM 3.0;
+	include "stdgates.inc";
+	qubit[1] q;
+	bit[1] c;
+	ry(pi/3) q;     //RY(theta) tilts the qubit by any chosen angle
+	//c=measure q;
+
+4. create an equal blend using a rotation instead of H gate?
+
+	OPENQASM 3.0;
+	include "stdgates.inc";
+	qubit[1] q;
+	bit[1] c;
+	ry(pi/2) q;     //RY(theta) tilts the qubit by any chosen angle
+	//c=measure q;
+
+5. flip a qubit using a rotation gate?
+
+	OPENQASM 3.0;
+	include "stdgates.inc";
+	qubit[1] q;
+	bit[1] c;
+	ry(pi) q;     //RY(theta) tilts the qubit by any chosen angle
+	//c=measure q;
+
+6. apply RX(pi/2) to |0>. what do you measure and what changes in the state?
+
+	OPENQASM 3.0;
+	include "stdgates.inc";
+	qubit[1] q;
+	bit[1] c;
+	rx(pi/2) q;     
+	//c=measure q;
+
+7. apply RZ to |0>. show that the probabilities do not change?
+
+	OPENQASM 3.0;
+	include "stdgates.inc";
+	qubit[1] q;
+	bit[1] c;
+	rz(pi/2) q;     //RZ turns around the vertical axis
+	//c=measure q;
+
+8. make 2 independent fair coins?
+
+	OPENQASM 3.0;
+	include "stdgates.inc";
+	qubit[2] q;
+	bit[1] c;
+	h q[0];     
+	//c=measure q;
+
+9. set the control to 1 and apply CNOT. what is the target?
+
+	OPENQASM 3.0;
+	include "stdgates.inc";
+	qubit[2] q;
+	bit[2] c;
+	x q[0];     //CNOT flips the target when the control is 1 
+	cx q[0],q[1];  //control is q
+
+10. apply CNOT with the control left at 0. what is the target?
+
+	OPENQASM 3.0;
+	include "stdgates.inc";
+	qubit[2] q;
+	bit[2] c;    
+	cx q[0],q[1]; 
+
+11. move the 1 from qubit 0 to qubit 1?
+
+	OPENQASM 3.0;
+	include "stdgates.inc";
+	qubit[2] q;
+	bit[2] c;
+	x q[0];     
+	swap q[0],q[1];   
+
+12. apply CZ to |11>. I the phase visible in the probabilities?
+
+	OPENQASM 3.0;
+	include "stdgates.inc";
+	qubit[2] q;
+	bit[2] c;   
+	x q[0];     
+	x q[1];     
+	cz q[0],q[1]; 
+
+13. create a BELL state (|00> + |11>)/sqrt2? (entanglement)--> Hgate and CNOT gate
+
+	OPENQASM 3.0;
+	include "stdgates.inc";
+	qubit[2] q;
+	bit[2] c;   
+	h q[0];         
+	cx q[0],q[1];
+
+14. create a BELL state (|00> - |11>)/sqrt2?
+
+	OPENQASM 3.0;
+	include "stdgates.inc";
+	qubit[2] q;
+	bit[2] c;   
+	x q[0];
+	h q[0];         
+	cx q[0],q[1];
+
+15. create a BELL pair and un-entangle it back to |00>?
+
+	OPENQASM 3.0;
+	include "stdgates.inc";
+	qubit[2] q;
+	bit[2] c; 
+	//creating a bell pair(entanglement)  
+	h q[0];         
+	cx q[0],q[1];
+	//un-entangle it back to |00>
+	cx q[0],q[1];
+	h q[0];
+
+16. entangle 3 qubits so they are all 0 or all 1?
+
+	OPENQASM 3.0;
+	include "stdgates.inc";
+	qubit[3] q;
+	bit[3] c; 
+    	h q[0];         
+	cx q[0],q[1];
+    	cx q[1],q[2];
+
+17. uniform superposition of 3 qubits?
+
+	OPENQASM 3.0;
+	include "stdgates.inc";
+	qubit[3] q;
+	bit[3] c; 
+    	h q[0];         
+	h q[1];
+    	h q[2];
+ 
+	
+
+
+	
+
+
+
+   
+
